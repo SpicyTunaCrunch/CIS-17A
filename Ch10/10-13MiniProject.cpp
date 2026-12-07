@@ -42,8 +42,8 @@ public:
 void outputSquares(Squares &sqPtr)
 {
     cout << "The list of squares is: ";
-    sqPtr.print();
-}
+    sqPtr.print();      //changed from      sqPtr->print();              
+}        
 
 
 int main()
