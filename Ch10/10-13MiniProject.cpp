@@ -25,7 +25,7 @@ public:
         // Trace
         cout << "Construct an object of size " << length << endl;
     }
-    // Print the sequence
+    // Print the sequence m jn
     void print()
     {
         for (int k = 0; k < length; k++)

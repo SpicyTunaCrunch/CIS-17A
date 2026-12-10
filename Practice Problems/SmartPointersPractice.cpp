@@ -48,17 +48,25 @@ int main ()
     entity->damage20();
     hpU = entity->gethealth();       
     std::cout << "HP : " << hpU << std::endl;
-
-    //          Shared Pointers
-    //-basically have a counnter that keeps track of how many pointers point to object
-    //     when that  counter = 0 it deletes and deallocates
-    std::shared_ptr<Entity> sharedEntity = std::make_shared<Entity>();
-    std::shared_ptr<Entity> hpStat = sharedEntity;
-    std::cout << "HP : " << sharedEntity->gethealth() << std::endl; 
-    std::cout << "Damage taken!\n-20 HP! :(" <<  std::endl;
-    hpStat->damage20();
-    std::cout << "Current Health : " <<  sharedEntity->gethealth() << std::endl;
-    std::cout << "Shared Entoty Pointer Counter : " << sharedEntity.use_count() << std::endl;
     
+    
+        //          Weak Pointer
+    //-can be used to check on an onject without adding to its pointer count
+    std::weak_ptr<Entity> weakEntity;
+    {
+        //          Shared Pointers
+        //-basically have a counnter that keeps track of how many pointers point to object
+        //     when that  counter = 0 it deletes and deallocates
+        std::shared_ptr<Entity> sharedEntity = std::make_shared<Entity>();
+        std::shared_ptr<Entity> hpStat = sharedEntity;
+        weakEntity = sharedEntity;
+        std::cout << "HP : " << sharedEntity->gethealth() << std::endl; 
+        std::cout << "Damage taken!\n-20 HP! :(" <<  std::endl;
+        hpStat->damage20();
+        std::cout << "Current Health : " <<  sharedEntity->gethealth() << std::endl;
+            //weakEntity will not add tothis count :)
+        std::cout << "Shared Entoty Pointer Counter : " << sharedEntity.use_count() << std::endl; 
+    }    
+
     return 0;
 }
