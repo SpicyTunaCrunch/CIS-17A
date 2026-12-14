@@ -1,0 +1,70 @@
+/* 
+leekCode Daily Problem #1
+December 12, 2026
+::
+You are given an array of integers nums and an integer target, return indices of the two numbers such that they add up to target.
+You may assume that each input would have exactly one solution, and you may not use the same element twice.=
+You can return the answer in any order.
+
+-my leetCode answer is at the bottom
+-this .cpp is a version of that probl;em that creates vectors w/randm amount of nums 1-6
+-accepts target and looks for the 2 indices that add up to that target number
+*/
+
+#include <iostream> 
+#include <vector> 
+#include <cstdlib>
+#include <ctime>
+
+class Solution
+{
+private: 
+    int SIZE;
+    std::vector<int> list;
+public:
+    // dflt constructior, creating vector and setting randomenumbers
+    Solution() : SIZE((rand() %  6) + 1), list(SIZE) 
+    {
+        for (int i(0); i < SIZE; i++){
+            list[i] = (rand() % 10) + 1;
+        }
+    }
+    //Sum fucntion, takes a vector references so its not passed as a copy && a target to know what number is we lookling for 
+    std::vector<int> twoSum(int target)
+    {   
+      for (int i(0); i < SIZE; i++)
+      {
+        for (int j(i+1); j < SIZE; j++)
+        {
+            if (list[i] + list[j] == target)
+            {   
+                //returns the indices
+                return list{i, j};
+            }
+        }
+      }  
+        
+    }
+    void prnt()
+    {
+        std::cout << "List's contents (";
+        for (int i : list)
+        {
+            std::cout << list[i];
+            if(i < SIZE - 1 ? ", " : ")");
+        } 
+        std::cout << std::endl;
+    }
+};
+
+int main (){
+    int target(0);
+    std::cout << "What number are you looking for 1-10" << std::endl;
+    std::cin >> target;
+    Solution test1;
+    std::cout << "Array indices that add up to the target are " << test1.twoSum(target) << std::endl;
+
+    test1.prnt();
+
+    return 0;
+}
