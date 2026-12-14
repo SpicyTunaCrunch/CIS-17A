@@ -51,7 +51,7 @@ public:
         for (int i : list)
         {
             std::cout << list[i];
-            if(i < SIZE - 1 ? ", " : ")");
+            if(i < SIZE - 1 ? ", " : ")");4
         } 
         std::cout << std::endl;
     }
@@ -68,3 +68,25 @@ int main (){
 
     return 0;
 }
+
+/*
+        leetCode submited answer
+    class Solution {
+public:
+    vector<int> twoSum(vector<int>& nums, int target) 
+    {
+        //run through the numbers
+        for (int i(0); i < nums.size(); i++)
+        {
+            for (int j(i+1); j < nums.size(); j++)
+            {
+                if (nums[i] + nums[j] == target)
+                {
+                    return {i, j};
+                }
+            }
+        }
+        return {};
+    }
+};
+*/
