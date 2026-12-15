@@ -10,7 +10,7 @@ You can return the answer in any order.
 -this .cpp is a version of that probl;em that creates vectors w/randm amount of nums 1-6
 -accepts target and looks for the 2 indices that add up to that target number
 */
-
+                                                                    //-::- = corretcions 
 #include <iostream> 
 #include <vector> 
 #include <cstdlib>
@@ -23,7 +23,7 @@ private:
     std::vector<int> list;
 public:
     // dflt constructior, creating vector and setting randomenumbers
-    Solution() : SIZE((rand() %  6) + 1), list(SIZE) 
+    Solution() : SIZE((rand() %  10) + 5), list(SIZE) 
     {
         for (int i(0); i < SIZE; i++){
             list[i] = (rand() % 10) + 1;
@@ -39,32 +39,46 @@ public:
             if (list[i] + list[j] == target)
             {   
                 //returns the indices
-                return list{i, j};
+                return {i, j};  //-::-  was->return list{i,j}     list is a member variable not a return type  
             }
         }
       }  
-        
+      return {};  //-::- didnt have anything before, this isi incase there isnt a pair found   
     }
     void prnt()
     {
         std::cout << "List's contents (";
-        for (int i : list)
+        for (int i(0); i < SIZE; i++)   
         {
             std::cout << list[i];
-            if(i < SIZE - 1 ? ", " : ")");4
+            std::cout << (i < SIZE - 1 ? ", " : ")");    // -::- was if(i < SIZE - 1 ? ", " : ")"); 
         } 
         std::cout << std::endl;
     }
 };
 
 int main (){
-    int target(0);
-    std::cout << "What number are you looking for 1-10" << std::endl;
-    std::cin >> target;
+    // -::- setting randome number seed
+    srand(static_cast<unsigned int>(time(0)));
     Solution test1;
-    std::cout << "Array indices that add up to the target are " << test1.twoSum(target) << std::endl;
-
     test1.prnt();
+    int target(0);
+    do 
+    {
+        std::cout << "What number are you looking for 1-20" << std::endl;
+        std::cin >> target;
+    } 
+    while (target < 1 || target > 20);
+    //} while (target > 0 && target < 11);
+    auto result = test1.twoSum(target);
+        //-::- checking incase anwer is N/A
+    if (result.empty())
+    {
+        std::cout << "no pair found" << std::endl;
+    } else {
+        std::cout << "Array indices : {"  << result[0] << ", " << result[1] << "}" << std::endl;
+    }
+    
 
     return 0;
 }
